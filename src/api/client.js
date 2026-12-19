@@ -1,16 +1,23 @@
-const BASE_URL = 'https://jsonplaceholder.typicode.com';
+import axios from 'axios';
+
+const http = axios.create({
+  baseURL: 'https://jsonplaceholder.typicode.com',
+  timeout: 15000,
+});
 
 async function request(path) {
-  let response;
   try {
-    response = await fetch(`${BASE_URL}${path}`);
-  } catch {
+    const { data } = await http.get(path);
+    return data;
+  } catch (error) {
+    if (error.response) {
+      throw new Error(`The server responded with status ${error.response.status}.`);
+    }
+    if (error.code === 'ECONNABORTED') {
+      throw new Error('The request took too long. Please try again.');
+    }
     throw new Error('Network error. Please check your connection and try again.');
   }
-  if (!response.ok) {
-    throw new Error(`The server responded with status ${response.status}.`);
-  }
-  return response.json();
 }
 
 export const api = {

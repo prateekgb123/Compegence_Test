@@ -7,6 +7,7 @@ A React single-page app built on the JSONPlaceholder APIs. No backend required.
 - Home page lists every post (title, content) with the author's name fetched from the Users API
 - Post details page with the full post, the author's profile from the user-details API, and the post's comments
 - React Router (HashRouter, lazy-loaded routes, 404 page)
+- Axios API client with a shared base URL, timeout and friendly error messages
 - Context API store (useReducer): posts, users, comments and preferences, with cached fetching and per-resource loading and error state
 - Search, author filter, sorting and pagination, all kept in the URL so views can be shared
 - Save posts to a favourites page (persisted in localStorage)
