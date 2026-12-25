@@ -20,7 +20,7 @@ export default function Hero({ postCount, authorCount }) {
           </div>
           <div>
             <strong>{authorCount}</strong>
-            <span>Authors</span>
+            <span>{authorCount === 1 ? 'Author' : 'Authors'}</span>
           </div>
         </div>
       </div>
