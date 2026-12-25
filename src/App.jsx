@@ -6,9 +6,11 @@ export default function App() {
   return (
     <>
       <header className="header">
-        <Link to="/">Compegence Posts</Link>
+        <Link to="/">
+          Compegence <span>Posts</span>
+        </Link>
       </header>
-      <main className="container">
+      <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/posts/:id" element={<PostDetailPage />} />

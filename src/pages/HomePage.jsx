@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getPosts, getUsers } from '../api/client';
+import Hero from '../components/Hero';
 
 export default function HomePage() {
   const [posts, setPosts] = useState([]);
@@ -24,20 +25,23 @@ export default function HomePage() {
 
   const getUserName = (userId) => users.find((user) => user.id === userId)?.name;
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p className="error">{error}</p>;
+  if (loading) return <p className="container">Loading...</p>;
+  if (error) return <p className="container error">{error}</p>;
 
   return (
     <>
-      <h1>All Posts</h1>
-      <div className="grid">
-        {posts.map((post) => (
-          <Link to={`/posts/${post.id}`} className="card" key={post.id}>
-            <h2>{post.title}</h2>
-            <p>{post.body}</p>
-            <span className="author">By {getUserName(post.userId)}</span>
-          </Link>
-        ))}
+      <Hero postCount={posts.length} authorCount={users.length} />
+      <div className="container" id="posts">
+        <h1>All Posts</h1>
+        <div className="grid">
+          {posts.map((post) => (
+            <Link to={`/posts/${post.id}`} className="card" key={post.id}>
+              <h2>{post.title}</h2>
+              <p>{post.body}</p>
+              <span className="author">By {getUserName(post.userId)}</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </>
   );

@@ -29,11 +29,11 @@ export default function PostDetailPage() {
     loadData();
   }, [id]);
 
-  if (error) return <p className="error">{error}</p>;
-  if (!post) return <p>Loading...</p>;
+  if (error) return <p className="container error">{error}</p>;
+  if (!post) return <p className="container">Loading...</p>;
 
   return (
-    <>
+    <div className="container">
       <Link to="/" className="back">← Back to posts</Link>
 
       <article className="box">
@@ -61,6 +61,6 @@ export default function PostDetailPage() {
           </div>
         ))}
       </section>
-    </>
+    </div>
   );
 }
