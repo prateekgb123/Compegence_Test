@@ -1,36 +1,19 @@
-import { Suspense, lazy, useRef } from 'react';
-import { Route, Routes } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
-import { PageLoader } from './components/Skeletons';
-
-const HomePage = lazy(() => import('./pages/HomePage'));
-const PostDetailPage = lazy(() => import('./pages/PostDetailPage'));
-const SavedPage = lazy(() => import('./pages/SavedPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+import { Link, Route, Routes } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import PostDetailPage from './pages/PostDetailPage';
 
 export default function App() {
-  const mainRef = useRef(null);
-
   return (
-    <div className="app">
-      <button type="button" className="skip-link" onClick={() => mainRef.current?.focus()}>
-        Skip to content
-      </button>
-      <ScrollToTop />
-      <Header />
-      <main className="main" id="main" tabIndex={-1} ref={mainRef}>
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/posts/:id" element={<PostDetailPage />} />
-            <Route path="/saved" element={<SavedPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
+    <>
+      <header className="header">
+        <Link to="/">Compegence Posts</Link>
+      </header>
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/posts/:id" element={<PostDetailPage />} />
+        </Routes>
       </main>
-      <Footer />
-    </div>
+    </>
   );
 }
